@@ -55,8 +55,6 @@ Up to five custom variables can be set and appending to all tracking requests. C
 | `value`         |string | **Required.** The value portion of the variable. |
 | `scope`         |string | **Required.** The scope of the variable. Allowed values include: page|session|visitor.|
 
-
-
 ## Cookie Domain and Sub Domain Tracking
 
 When the tracker s used to track a web page that is part of a sub domain (i.e. not 'www') it will automatically use the full sub domain for setting its cookies. You can alter that behavior and set an alternative higher level domain by calling the <code>setCookieDomain</code> method. 
