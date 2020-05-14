@@ -92,7 +92,7 @@ Actions have a few properties that you can set during tracking.
 |Label     |string    | **optional**. Sometimes just looking at actions by name or group is does not provide enough detail. That's where labels come in. For example, let's say that we wanted to see which recipe's were being printed. To accomplish this we could assign a label to the action. In this case the label could be the name title of the recipe, say "Italian Chicken Soup".|
 |Numeric Value |integer| **optional.** Actions can have a numeric value associated with them. This value will display summarized in reporting.|
 
-###Examples
+### Examples
 
 `$tracker->trackAction('Cooking', 'Recipe Print', 'Italian Chicken Soup');`
 
