@@ -121,7 +121,7 @@ $tracker->addTransaction(
           '20.20', // the total tax amount. Rounded to two decimal places. 
           '15.30', // the total shipping amount. Rounded to two decimal places.  
           'paypal', // the name of the transaction gateway or payment service used
-          'http://domain.com/page/that/transaction/occured', // optional for use in batch mode. This is the url of the page that the transaction occurred on. only used when not also calling $owa->trackPageView() in the same request
+          'http://domain.com/page/that/transaction/occured', // optional for use in batch mode. This is the url of the page that the transaction occurred on. only used when not also calling $tracker->trackPageView() in the same request
           'some_session_id' // optional for use in batch mode
 );
 
