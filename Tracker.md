@@ -100,6 +100,14 @@ Action with a numeric value:
 
 ## Tracking E-Commerce Transactions
 
+To track e-commerce transactions you must use OWA's commerce tracking methods as outlined below.
+
+First, describe the E-commerce Transaction using the `addTransaction` method to tell OWA about the overall e-commerce transaction including its unique order id, the total amount, total tax, and total shipping.
+
+Next, add "line items" to the transaction using the `addTransactionLineItem` method which tells OWA about the line items that make up this transaction. A good way to think of line items is as the rows on a paper invoice that describe the products being purchased, their unit prices and the quantities being ordered. Like offline transactions that might occur at a grocery store, a single e-commerce transaction can contain multiple products each of which is represented in OWA as it's own transaction line item. Line items are stored in OWA associated with their parent transaction using the ''order id'' supplied when you described the transaction.
+
+Finally, track the Transaction using the `trackTransaction` method which will send the transaction and its line items to OWA Server.
+
 ### Example
 
 ```php
