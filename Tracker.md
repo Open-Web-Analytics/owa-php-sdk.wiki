@@ -142,4 +142,34 @@ $tracker->addTransactionLineItem(
 $tracker->trackTransaction();
 
 ```
+#### Tracking Delayed E-commerce Transactions
 
+The `addTransaction` method contains two additional arguments that allow you to record transactions that happened in prior sessions. Use the `$page_id` and `$original_session_id` parameters when playing e-commerce transactions into OWA that could not be fully authorized during the user's initial web request. This sometimes happens when a credit card provider has non-real-time card authorization (such as PayPal IPN). 
+
+To record delayed transactions you must store the user's OWA _session id_ and the full URL of the "success" or "thank you" page that the user saw at the time that they perform the transaction so that they can be passed into `addTransaction` at a later time. You can retrieve the user's session_id from their session cookie using PHP:
+
+```php
+$session_id = owa_coreAPI::getStateParam('s', sid');
+```
+
+Once the delayed transaction has occurred you can send it to OWA Server. The following example shows the name value pairs necessary to tracking a delayed e-commerce transaction and a single line item:
+
+```
+http://domain/path/to/owa/log.php?
+		owa_event_type=ecommerce.transaction&
+		owa_ct_order_id=foo&
+		owa_ct_order_source=foo&
+		owa_ct_total=100.23&
+		owa_ct_tax=10.21&
+		owa_ct_shipping=20.11&
+		owa_ct_gateway=paypal&
+		owa_page_url=some_encoded_url&
+		owa_ct_line_items[0][li_order_id]=foo&
+		owa_ct_line_items[0][li_sku]=foo&
+		owa_ct_line_items[0][li_product_name]=foo&
+		owa_ct_line_items[0][li_category]=foo&
+		owa_ct_line_items[0][li_unit_price]=10.34&
+		owa_ct_line_items[0][li_quantity]=10&
+		owa_original_session_id=some_session_id&
+                owa_siteId=yoursiteid
+```
