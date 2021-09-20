@@ -166,9 +166,9 @@ $session_id = $tracker->getSessionId();
           'New York',
           'NY',
           'United States'
-          'http://domain.com/page/that/transaction/occured', // This is the url of the page that the transaction occurred on.
+          'http://domain.com/page/that/transaction/occured', // This is the url of the transaction page.
           'some_session_id' // The session ID of the user that you stored earlier.
     );
 
-    $tracker->addTransactionLineItem( ... 
+    $tracker->addTransactionLineItem( ... );
 ```
