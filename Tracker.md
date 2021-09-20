@@ -171,4 +171,5 @@ $session_id = $tracker->getSessionId();
     );
 
     $tracker->addTransactionLineItem( ... );
+    $tracker->trackTransaction();
 ```
