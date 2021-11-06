@@ -5,7 +5,7 @@
 Use of the OWA PHP SDK requires OWA Server credentials:
 
 1. API Key - this is the public key generated for each OWA user. It can be found on the user's admin profile page.
-1. Secret Auth Key - this the secret OWA_AUTH_KEY for your OWA Server instance. It's found in the owa-config.php file of your OWA Server instance.
+1. Secret Auth Key - this the secret `OWA_AUTH_KEY` for your OWA Server instance. It's found in the `owa-config.php` file of your OWA Server instance.
 
 These credentials can be made available to the OWA PHP SDK in one of the following ways:
 
