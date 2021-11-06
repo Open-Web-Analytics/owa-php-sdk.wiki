@@ -26,7 +26,9 @@ define('OWA_API_KEY', 'your-api-key-goes-here');
 define('OWA_AUTH_KEY', 'your-secret-key-goes-here');
 ```
 
-### Storing Credentials in a local file
+### Storing Credentials in a local credentials file
+
+You can use a local credentials file to specify your credentials. This is a special, INI-formatted file stored under your `HOME` directory. The file should be placed at `~/.owa/credentials`, where ~ represents your HOME directory.
 
 
 ## Clients
