@@ -20,13 +20,13 @@ You can pass credentials to any of the SDK's clients at the time of their creati
 
 ```php
 $config = [
-	
-	'instance_url' => 'http://test.openwebanalytics.com/owa/'
-        'credentials'  => [
-            'api_key'      => 'YOUR_OWA_API_KEY'
-            'auth_key'      => 'YOUR_SECRET_OWA_AUTH_KEY'
-        ]
+    'instance_url' => 'http://test.openwebanalytics.com/owa/'
+    'credentials'  => [
+        'api_key'      => 'YOUR_OWA_API_KEY'
+        'auth_key'      => 'YOUR_SECRET_OWA_AUTH_KEY'
+    ]
 ];
+
 $sdk = new OwaSdk\sdk( $config );
 $sites = $sdk->createSites();
 ```
