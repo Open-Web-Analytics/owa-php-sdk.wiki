@@ -14,7 +14,7 @@ These credentials can be made available to the to clients in one of the followin
 - As PHP constants
 - A local file 
 
-### Passing Credentials to the SDK via it's constructor
+### Passing Credentials to the SDK Object
 
 You can pass credentials to any of the SDK's clients at the time of their creation.
 
