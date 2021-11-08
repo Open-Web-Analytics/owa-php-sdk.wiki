@@ -35,6 +35,8 @@ $sites = $sdk->createSites();
 
 If you do not provide credentials to a client object at the time of its instantiation, the SDK will attempt to find credentials in your environment when you call your first operation. The SDK will use the `$_SERVER superglobal` and/or `getenv()` function to look for the OWA_API_KEY and OWA_AUTH_KEY environment variables.
 
+NOTE: Environmental variables should be set for the user that is running the PHP process.
+
 ### Storing Credentials in PHP Constants
 
 Credentials can be defined as PHP constants as part of your application like so:
@@ -56,6 +58,7 @@ api_key = YOUR_OWA_API_KEY
 auth_key = YOUR_OWA_SECRET_AUTH_KEY
 ```
 
+NOTE: The credential file should be located in the HOME dir for the user that is running the PHP process.
 
 ## Clients
 
