@@ -1,175 +1,234 @@
-The Tracker client can be used to add web analytics tracking functions to your application.
+The Tracker client adds web analytics tracking to your application. It needs no credentials.
 
-## Creating a Tracker Client
+## Creating a Tracker client
 
 ```php
-<?php require_once('owa-php-sdk/owa-autoloader.php');
+<?php
+require_once 'owa-php-sdk/owa-autoloader.php';   // or Composer's vendor/autoload.php
 
-$config = [
-    'instance_url' => 'http://your.domain.com/owa/'
-];
+$sdk = new OwaSdk\sdk( [
+    'instance_url' => 'https://owa.example.com/owa/',
+] );
 
-$sdk = new OwaSdk\sdk($config);
 $tracker = $sdk->createTracker();
-?>
 ```
+
+**Track before any output is sent.** The tracker sets the same `owa_*` cookies as OWA's JavaScript tracker, so a visitor tracked by both keeps one visitor id and one session. Cookies cannot be set once output has started.
+
+### Settings
+
+| Key | Default | |
+|---|---|---|
+| `cookie_domain` | the request host, `www.` removed | see [Cookie domain](#cookie-domain-and-sub-domain-tracking) |
+| `session_length` | `1800` | seconds of inactivity that end a session |
+| `trafficAttributionMode` | `direct` | `direct` credits the latest campaign, `original` the first |
+| `campaignAttributionWindow` | `60` | days a campaign touch is kept |
+| `cookie_persistence` | `true` | `false` makes every cookie a session cookie |
+| `respect_do_not_track` | `true` | see [Do Not Track](#do-not-track) |
 
 ## Setting the siteId
 
-the siteID is the unique ID of the tracked website/application in OWA. A siteID is required in order to ensure that tracking events associated with the proper tracked website. Tracked websites can be added to your OWA Instance via the admin interface (Settings > Sites), the REST API, or the CLI. See the [OWA Core wiki](https://github.com/Open-Web-Analytics/Open-Web-Analytics/wiki). 
-
-To set the siteID in the tracker:
-
-`$tracker->setSiteId('your-siteId');`
-
-## Setting Page Attributes
-
-You can set various page attributes including the page title and page type. Page title can be whatever string you want but generally should correspond to the HTML `<title>` tag of the page being tracked.
-
-`$tracker->setPageTitle('Your Page Title');`
-
-Page type is a dimension used to rollup groups of pages in OWA reporting. It can be whatever string you want but some forethought should be given to how to want to group pages. 
-
-`$tracker->setPageType('your_page_type');`
-
-## Setting User Attributes
-
-If your website or application authenticates users in some way you can set various attributes about them   including user name and email address. 
-
-`$tracker->setUserName("a_user_name");`
-
-`$tracker->setUserEmail("a_user_name");`
-
-## Setting Custom Variables
-
-Up to five custom variables can be set and appending to all tracking requests. Custom variables can set for a single page or persisted and set on all requests made in the current and/or future visits.
-
-`$tracker->setCustomVar( $slot, $name, $value, $scope );`
-
-### Parameters
-
-|Param            |Type   |Description     |
-|-----------------|-------|----------------|
-| `slot`          |integer| **Required.** The variable slot to set. Currently OWA supports 1-5. | 
-| `name`          |string | **Required.** The name portion of the variable. |
-| `value`         |string | **Required.** The value portion of the variable. |
-| `scope`         |string | **Required.** The scope of the variable. Allowed values include: page|session|visitor.|
-
-## Cookie Domain and Sub Domain Tracking
-
-When the tracker s used to track a web page that is part of a sub domain (i.e. not 'www') it will automatically use the full sub domain for setting its cookies. You can alter that behavior and set an alternative higher level domain by calling the <code>setCookieDomain</code> method. 
-
-When tracking pages under a domain that begins with "www" (i.e. "www.yourdomain.com"), OWA will automatically strip the "www" and use a higher level domain for setting it's cookies (i.e. "yourdomain.com"). You can stop this from happening by calling `setCookieDomain` method and passing the domain that you want to use.
-
-`$tracker->setCookieDomain('somedomain.com');`
-
-## Tracking the Page View
-
-Once the siteId and any page attributes are set you are ready to track the page view.
-
-`$tracker->trackPageView();`
-
-## Tracking Actions
-
-Action Tracking provides a way to track actions that users perform on your website. An action could anything ranging from the completion of a web form to clicking on a particular link or UI control.
-
-Actions are reported separately from pages views and have their own metrics & dimensions in OWA reporting.
-
-The `trackAction` method issued to track an action.
-
-`$tracker->trackAction( $action_name, $action_group, $action_label, $numeric_value);`
-
-### Properties
-
-Actions have a few properties that you can set during tracking.
-
-|Param            |Type     |Description                                     |
-|-----------------|---------|------------------------------------------------|
-|Name      |string   |Actions can be given any name you want. Each unique action name will result in a unique type of action. For example let's pretend that we have a an action called "Recipe Print" which would be triggered whenever a users clicked on the print icon on one of our pretend recipe web pages.|
-|Group     |string   |It is possible to group actions for purposes of reporting. It might be helpful to group on "Recipe Print" action under the action group called "Cooking".|
-|Label     |string    | **optional**. Sometimes just looking at actions by name or group is does not provide enough detail. That's where labels come in. For example, let's say that we wanted to see which recipe's were being printed. To accomplish this we could assign a label to the action. In this case the label could be the name title of the recipe, say "Italian Chicken Soup".|
-|Numeric Value |integer| **optional.** Actions can have a numeric value associated with them. This value will display summarized in reporting.|
-
-### Examples
-
-`$tracker->trackAction('Cooking', 'Recipe Print', 'Italian Chicken Soup');`
-
-Action with a numeric value:
-
-`$tracker->trackAction('Cooking', 'Recipe Print', 'Italian Chicken Soup', 10);`
-
-## Tracking E-Commerce Transactions
-
-To track e-commerce transactions you must use OWA's commerce tracking methods as outlined below.
-
-First, describe the E-commerce Transaction using the `addTransaction` method to tell OWA about the overall e-commerce transaction including its unique order id, the total amount, total tax, and total shipping.
-
-Next, add "line items" to the transaction using the `addTransactionLineItem` method which tells OWA about the line items that make up this transaction. A good way to think of line items is as the rows on a paper invoice that describe the products being purchased, their unit prices and the quantities being ordered. Like offline transactions that might occur at a grocery store, a single e-commerce transaction can contain multiple products each of which is represented in OWA as it's own transaction line item. Line items are stored in OWA associated with their parent transaction using the ''order id'' supplied when you described the transaction.
-
-Finally, track the Transaction using the `trackTransaction` method which will send the transaction and its line items to OWA Server.
-
-### Example
+The siteId is the unique id of the tracked website or application in OWA. Every event needs one. Add sites in OWA under Administration > Sites, with the [[Sites]] client, or with the CLI; see the [OWA Server wiki](https://github.com/Open-Web-Analytics/Open-Web-Analytics/wiki).
 
 ```php
+$tracker->setSiteId( 'your-siteId' );
+```
 
-$tracker->setSiteId('67b3053d792527f6b62e55b20453ad2c'); // set the siteId
-$tracker->SetPageTitle('My page title');
-$tracker->trackPageView(); // track the page view
+## Setting page attributes
 
-$order_id = xyz321;
+The page title can be any string, but usually matches the page's HTML `<title>`.
+
+```php
+$tracker->setPageTitle( 'Your Page Title' );
+```
+
+Page type groups pages in OWA's reports. It can be any string; choose names with the groupings you want in mind.
+
+```php
+$tracker->setPageType( 'article' );
+```
+
+The page URL defaults to the current request's URL.
+
+## Setting user attributes
+
+If your application signs users in, you can attach their user name and email address:
+
+```php
+$tracker->setUserName( 'a_user_name' );
+$tracker->setUserEmail( 'user@example.com' );
+```
+
+## Custom variables
+
+Up to five custom variables can be attached to tracking requests.
+
+```php
+$tracker->setCustomVar( $slot, $name, $value, $scope );
+```
+
+| Param | Type | |
+|---|---|---|
+| `slot` | int | **Required.** 1-5 |
+| `name` | string | **Required.** |
+| `value` | string | **Required.** |
+| `scope` | string | `page` (the default): this page only. `session`: every event in the current visit. `visitor`: every event from this visitor, in future visits too |
+
+`name=value` may be at most 65 characters; a longer pair is not set. When a slot is set in more than one scope, the narrowest wins.
+
+`getCustomVar( $slot )` reads a slot, and `deleteCustomVar( $slot )` clears it in every scope.
+
+## The visitor's IP address and user agent
+
+OWA Server reads the IP address, user agent and language from the HTTP request it receives, never from event data. The tracker forwards the visitor's as request headers:
+
+| Header | Sent from |
+|---|---|
+| `User-Agent` | `setUserAgent()`, else the visitor's `User-Agent` |
+| `X-Forwarded-For` | `setIpAddress()`, else the incoming `X-Forwarded-For` chain plus `REMOTE_ADDR` |
+| `Accept-Language` | the visitor's `Accept-Language` |
+
+OWA uses the leftmost public address in `X-Forwarded-For`. A visitor can put any address there, as they can when the JavaScript tracker reports to OWA directly. If your application runs behind a proxy and knows the real client address, pass it:
+
+```php
+$tracker->setIpAddress( $trustedClientIp );
+```
+
+### Geolocation
+
+OWA resolves location from that IP address. Turn on the **MaxMind GeoIP** module in OWA under Administration > Modules. The SDK needs no configuration.
+
+## Cookie domain and sub domain tracking
+
+On a host that starts with `www.` (`www.example.com`), the tracker strips `www.` and sets its cookies on `example.com`. On any other host (`shop.example.com`), it uses the full host.
+
+To use another domain, for example one shared by several sub domains, set it explicitly. An explicit domain is used as given, `www.` included.
+
+```php
+$tracker->setCookieDomain( 'example.com' );
+```
+
+The `cookie_domain` setting does the same at creation.
+
+## Tracking the page view
+
+Once the siteId and any page attributes are set:
+
+```php
+$ok = $tracker->trackPageView();
+```
+
+Every tracking method returns `true` when OWA Server received the request, and `false` when it was not sent (no siteId, or [Do Not Track](#do-not-track)) or failed. After a failed request, `$tracker->getLastErrors()` says why. OWA answers before it processes an event, so `true` confirms receipt, not that the event was stored.
+
+## Tracking actions
+
+Actions track things users do: completing a form, clicking a control, printing a page. They are reported separately from page views, with their own metrics and dimensions.
+
+```php
+$tracker->trackAction( $action_name, $action_group, $action_label, $numeric_value );
+```
+
+| Param | Type | |
+|---|---|---|
+| `action_name` | string | **Required.** Each distinct name is a distinct type of action, for example "Recipe Print" |
+| `action_group` | string | Groups actions in reports, for example "Cooking" |
+| `action_label` | string | Adds detail, for example which recipe was printed: "Italian Chicken Soup" |
+| `numeric_value` | int or float | Summed in reports |
+
+```php
+$tracker->trackAction( 'Recipe Print', 'Cooking', 'Italian Chicken Soup' );
+
+// with a numeric value
+$tracker->trackAction( 'Recipe Print', 'Cooking', 'Italian Chicken Soup', 10 );
+```
+
+## Tracking syndication feeds
+
+```php
+$tracker->trackSyndicationFeed( 'rss', $subscription_id );
+```
+
+## Tracking e-commerce transactions
+
+1. Describe the transaction with `addTransaction()`: its order id, total, tax and shipping.
+1. Add its line items with `addTransactionLineItem()`. Each one is a row on the invoice: a product, its unit price and the quantity ordered. Line items are tied to their transaction by the order id.
+1. Send the transaction and its line items with `trackTransaction()`.
+
+```php
+$tracker->setSiteId( '67b3053d792527f6b62e55b20453ad2c' );
+$tracker->setPageTitle( 'Thank you' );
+$tracker->trackPageView();
+
+$order_id = 'xyz321';
+
 $tracker->addTransaction(
-          $order_id, // the unique order id generated by your shopping cart/commerce application
-          'My Online Store', // the source of the transaction, often the name of the store 
-          '100.23', // the total revenue amount. Rounded to two decimal places. 
-          '20.20', // the total tax amount. Rounded to two decimal places. 
-          '15.30', // the total shipping amount. Rounded to two decimal places.  
-          'paypal', // the name of the transaction gateway or payment service used
+    $order_id,          // the order id from your shopping cart
+    'My Online Store',  // the source of the transaction, often the store's name
+    '100.23',           // total revenue
+    '20.20',            // total tax
+    '15.30',            // total shipping
+    'paypal',           // the payment gateway
+    'US',               // billing country
+    'NY',               // billing state
+    'New York'          // billing city
 );
 
-// repeat this as many times as their are products/line items
+// once per product
 $tracker->addTransactionLineItem(
-          $order_id, // the unique order id of the parent transaction
-          'sku123', // the unique  SKU id assigned o this product by your shopping cart/commerce application
-          'My Product Name', // the name of the product
-          'My Category', // the name of the category this product s associated to with
-          '14.95', // the unit price of the product. Rounded to two decimal places.
-          '10' // the quantity of the product ordered
+    $order_id,          // the parent transaction's order id
+    'sku123',           // the product's SKU
+    'My Product Name',
+    'My Category',
+    '14.95',            // unit price
+    '10'                // quantity
 );
 
-// sends the transaction and line items for processing
 $tracker->trackTransaction();
-
-```
-#### Tracking Delayed E-commerce Transactions
-
-The `addTransaction` method contains two additional arguments that allow you to record transactions that happen asynchronously to a user's page view. This sometimes happens when a credit card provider has non-real-time card authorization (such as PayPal IPN). 
-
-To send transactions to OWA asynchronously you must store the user's OWA _session id_ and the full URL of the "success" or "thank you" page that the user saw at the time that they performed the transaction. These two pieces of data must be included in the `addTransaction` method call that you make at a later time. 
-
-You can retrieve the user's `session_id` from the OWA session cookie using the `getSessionId` tracker method:
-
-```php
-$session_id = $tracker->getSessionId();
 ```
 
-##### Example
+Amounts may be strings, ints or floats.
+
+### Tracking delayed transactions
+
+Some payment providers confirm a payment after the visitor has left, for example PayPal IPN. To attribute such a transaction to the visit that placed the order, store two values while the visitor is on your site:
+
+- their OWA session id, from `$tracker->getSessionId()`
+- the full URL of the page where they placed the order
+
+Pass both to `addTransaction()` when the confirmation arrives:
 
 ```php
-    $tracker->setSiteId('67b3053d792527f6b62e55b20453ad2c'); // set the siteId
-    $tracker->addTransaction(
-          '12345', // the unique order id generated by your shopping cart/commerce application
-          'My Online Store', // the source of the transaction, often the name of the store 
-          '100.23', // the total revenue amount. Rounded to two decimal places. 
-          '20.20', // the total tax amount. Rounded to two decimal places. 
-          '15.30', // the total shipping amount. Rounded to two decimal places.  
-          'paypal', // the name of the transaction gateway or payment service used
-          'New York',
-          'NY',
-          'United States'
-          'http://domain.com/page/that/transaction/occured', // This is the url of the transaction page.
-          'some_session_id' // The session ID of the user that you stored earlier.
-    );
+$tracker->setSiteId( '67b3053d792527f6b62e55b20453ad2c' );
 
-    $tracker->addTransactionLineItem( ... );
-    $tracker->trackTransaction();
+$tracker->addTransaction(
+    '12345',
+    'My Online Store',
+    '100.23',
+    '20.20',
+    '15.30',
+    'paypal',
+    'US',
+    'NY',
+    'New York',
+    'https://example.com/checkout/thank-you',   // the stored page URL
+    $stored_session_id                          // the stored session id
+);
+
+$tracker->addTransactionLineItem( /* ... */ );
+$tracker->trackTransaction();
+```
+
+A transaction with a session id is sent without the current request's cookies, IP address or user agent: they belong to the payment provider, not the visitor. To record the visitor's, store them with the session id and set them before tracking:
+
+```php
+$tracker->setIpAddress( $stored_ip );
+$tracker->setUserAgent( $stored_user_agent );
+```
+
+## Do Not Track
+
+Like OWA's JavaScript tracker, the SDK does not track a browser that sends `DNT: 1`; tracking methods return `false`. To track regardless:
+
+```php
+$tracker = $sdk->createTracker( [ 'respect_do_not_track' => false ] );
 ```
