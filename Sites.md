@@ -17,7 +17,7 @@ Both methods return the `data` of OWA's response, or `null` on failure with the 
 $list = $sites->listSites();
 ```
 
-`GET /base/v1/sites`. Any OWA user may call it (`view_site_list`); it returns only the sites that user may see.
+`GET /base/v1/sites`. Any OWA user may call it (`view_site_list`); it returns only the sites that user may see. A read-only application password is enough.
 
 ## Adding a site
 
@@ -30,7 +30,7 @@ $site = $sites->addSite( [
 echo $site['site_id'];   // pass this to $tracker->setSiteId()
 ```
 
-`POST /base/v1/sites`. The user needs the `edit_sites` capability.
+`POST /base/v1/sites`. The user needs the `edit_sites` capability, and an application password must be read and write.
 
 | Param | |
 |---|---|
