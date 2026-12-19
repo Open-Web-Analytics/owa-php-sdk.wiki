@@ -129,8 +129,7 @@ SDK 2.0 works with OWA Server 2.0 and later only. For OWA Server 1.14, use SDK 1
 | `trackAction()`, `trackSyndicationFeed()` | Still work, sent as custom events. New code uses `trackCustomEvent()` |
 | `setCustomVar()` | Still works: an event property, or a user property for the `visitor` scope. New code uses `setEventProperty()` and `setUserProperty()` |
 | `getCustomVar()`, `deleteCustomVar()` | Do nothing. `getCustomVar()` returns `''` |
-| `setProperty()` | Still works. New code uses `setEventProperty()` and `setUserProperty()` |
-| `createSiteId()` | Still returns an md5. Use the tracking id OWA Server assigns |
+| `setProperty()`, `createSiteId()` | Removed. Use `setEventProperty()` and `setUserProperty()`, and the tracking id OWA Server assigns |
 | `setPageType()` | Still works. New code uses `setContentGroup()` |
 | `setUserName()`, `setUserEmail()` | Still work: the user properties `user_name` and `user_email`. New code uses `setUserProperty()` |
 | `setCampaign*Key()`, `addOrganicSearchEngine()`, `trafficAttributionMode`, `campaignAttributionWindow` | Do nothing. OWA Server attributes campaigns from the page URL, by the campaign parameters set on the Property |
