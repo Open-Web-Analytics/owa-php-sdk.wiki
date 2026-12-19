@@ -1,4 +1,4 @@
-The Sites client lists and adds the tracked sites of an OWA Server install through its REST API. It needs [credentials](Home#credentials).
+The Sites client lists and adds the tracked sites of an OWA Server install through its REST API. It needs [credentials](v1-Home#credentials).
 
 ```php
 $sdk = new OwaSdk\sdk( [

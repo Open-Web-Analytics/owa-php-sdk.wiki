@@ -1,6 +1,6 @@
-The Profiles client lists and adds Observation Profiles, and gives users access to them, through OWA Server's REST API. It needs an [[application password|v2-Home#application-passwords]].
+The Profiles client lists and adds Observation Profiles, and gives users access to them, through OWA Server's REST API. It needs an [[application password|Home#application-passwords]].
 
-An Observation Profile is one way a Property is tracked, with its own tracking id: the id the [[Tracker|v2-Tracker]] is given with `setSiteId()`. See [Organizations, Properties and Profiles](https://github.com/Open-Web-Analytics/Open-Web-Analytics/wiki/Organizations-Properties-and-Profiles) in the OWA Server wiki.
+An Observation Profile is one way a Property is tracked, with its own tracking id: the id the [[Tracker|Tracker]] is given with `setSiteId()`. See [Organizations, Properties and Profiles](https://github.com/Open-Web-Analytics/Open-Web-Analytics/wiki/Organizations-Properties-and-Profiles) in the OWA Server wiki.
 
 ```php
 $sdk = new OwaSdk\sdk( [
@@ -73,5 +73,5 @@ Gives the user access to the Profile's Property: access to one Profile of a Prop
 | Key | |
 |---|---|
 | `profileId`, `propertyId` | |
-| `user` | The user, as [[listUsers()\|v2-Users#listing-users]] lists them |
+| `user` | The user, as [[listUsers()\|Users#listing-users]] lists them |
 | `granted` | `true` when access was given, `false` when the user had it already |

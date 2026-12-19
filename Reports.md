@@ -1,4 +1,4 @@
-The Reports client runs report queries through OWA Server's REST API: metrics, optionally broken down by dimensions, over a date range, read from a Property's reporting cube. It needs an [[application password|v2-Home#application-passwords]] whose user has the `view_reports` capability on a Profile of the Property.
+The Reports client runs report queries through OWA Server's REST API: metrics, optionally broken down by dimensions, over a date range, read from a Property's reporting cube. It needs an [[application password|Home#application-passwords]] whose user has the `view_reports` capability on a Profile of the Property.
 
 ```php
 $sdk = new OwaSdk\sdk( [

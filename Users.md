@@ -1,4 +1,4 @@
-The Users client lists, adds and deletes the users of an OWA Server install through its REST API. It needs an [[application password|v2-Home#application-passwords]] whose user has the `edit_users` capability.
+The Users client lists, adds and deletes the users of an OWA Server install through its REST API. It needs an [[application password|Home#application-passwords]] whose user has the `edit_users` capability.
 
 ```php
 $sdk = new OwaSdk\sdk( [
@@ -9,7 +9,7 @@ $sdk = new OwaSdk\sdk( [
 $users = $sdk->createUsers();
 ```
 
-To give a user access to a Property, use the [[Profiles|v2-Profiles#giving-a-user-access]] client.
+To give a user access to a Property, use the [[Profiles|Profiles#giving-a-user-access]] client.
 
 ## Listing users
 
