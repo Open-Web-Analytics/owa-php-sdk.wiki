@@ -121,6 +121,8 @@ A failed request is also written to PHP's error log, by method and route only, w
 
 SDK 2.0 works with OWA Server 2.0 and later only. For OWA Server 1.14, use SDK 1.2.
 
+Tracking code written for SDK 1.x keeps working: every 1.x tracker method is still there, and none throws. Code that uses the REST API or creates sites has to be rewritten.
+
 | 1.x | 2.0 |
 |---|---|
 | `createSites()`: `listSites()`, `addSite()` | Removed. Use `createProfiles()`: `listProfiles()`, `addProfile()` |
