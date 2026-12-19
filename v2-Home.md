@@ -127,7 +127,8 @@ SDK 2.0 works with OWA Server 2.0 and later only. For OWA Server 1.14, use SDK 1
 | API key and auth key | Refused by OWA Server 2.0. Use an [application password](#application-passwords) |
 | A delayed transaction's session id | Needs the visitor id too: `addTransaction()` takes it after the session id. See [[Purchases sent later\|v2-Tracker#purchases-sent-later]] |
 | `trackAction()`, `trackSyndicationFeed()` | Still work, sent as custom events. New code uses `trackCustomEvent()` |
-| `setCustomVar()` | Still works: an event property, or a user property for the `visitor` scope. `getCustomVar()` and `deleteCustomVar()` see only the current request. New code uses `setEventProperty()` and `setUserProperty()` |
+| `setCustomVar()` | Still works: an event property, or a user property for the `visitor` scope. New code uses `setEventProperty()` and `setUserProperty()` |
+| `getCustomVar()`, `deleteCustomVar()` | Do nothing. `getCustomVar()` returns `''` |
 | `setPageType()` | Still works. New code uses `setContentGroup()` |
 | `setUserName()`, `setUserEmail()` | Still work: the user properties `user_name` and `user_email`. New code uses `setUserProperty()` |
 | `setCampaign*Key()`, `addOrganicSearchEngine()`, `trafficAttributionMode`, `campaignAttributionWindow` | Do nothing. OWA Server attributes campaigns from the page URL, by the campaign parameters set on the Property |
