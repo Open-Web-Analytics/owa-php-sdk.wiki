@@ -183,7 +183,7 @@ $tracker->trackPurchase( [
 | Recorded in | the visitor's session |
 | Recorded at | the time it is sent |
 | Sent with | neither the current request's cookies, nor its IP address or user agent. To record the visitor's, store them with the ids and call `setIpAddress()` and `setUserAgent()` first |
-| Without both ids | nothing is sent, and `getLastErrors()` names a missing one |
+| Without both ids | nothing is sent. `getLastErrors()` and PHP's error log name a missing one |
 
 `getVisitorId()` and `getSessionId()` return `null` until the tracker has tracked an event or read the visitor's cookies.
 
