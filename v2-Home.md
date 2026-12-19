@@ -123,15 +123,13 @@ SDK 2.0 works with OWA Server 2.0 and later only. For OWA Server 1.14, use SDK 1
 
 | 1.x | 2.0 |
 |---|---|
-| `createSites()`: `listSites()`, `addSite()` | `createProfiles()`: `listProfiles()`, `addProfile()` |
-| API key and auth key | an [application password](#application-passwords) |
-| `trackAction( $name, $group, $label, $value )` | `trackCustomEvent( $name, [ 'eps_group' => $group, 'eps_label' => $label, 'epn_value' => $value ] )` |
-| `trackSyndicationFeed( $format, $id )` | `trackCustomEvent( 'feed_request', [ 'eps_feed_format' => $format, 'eps_feed_subscription_id' => $id ] )` |
-| `setCustomVar( $slot, $name, $value, $scope )` | `setEventProperty( $name, $value )`, or `setUserProperty( $name, $value )` for the `visitor` scope |
-| `setPageType( $type )` | `setContentGroup( $type )` |
-| `setUserName( $name )`, `setUserEmail( $email )` | `setUserProperty( 'user_name', $name )`, `setUserProperty( 'user_email', $email )` |
-| `addTransaction()`'s `$page_url` and `$session_id` arguments | `trackPurchase()` with `visitor_id` and `session_id`; see [[Purchases sent later\|v2-Tracker#purchases-sent-later]] |
-| `trafficAttributionMode`, `campaignAttributionWindow`, `setCampaign*Key()` | none: OWA Server attributes campaigns from the page URL |
-| `getCustomVar()`, `deleteCustomVar()`, `addOrganicSearchEngine()` | none |
+| `createSites()`: `listSites()`, `addSite()` | Removed. Use `createProfiles()`: `listProfiles()`, `addProfile()` |
+| API key and auth key | Refused by OWA Server 2.0. Use an [application password](#application-passwords) |
+| A delayed transaction's session id | Needs the visitor id too: `addTransaction()` takes it after the session id. See [[Purchases sent later\|v2-Tracker#purchases-sent-later]] |
+| `trackAction()`, `trackSyndicationFeed()` | Still work, sent as custom events. New code uses `trackCustomEvent()` |
+| `setCustomVar()` | Still works: an event property, or a user property for the `visitor` scope. `getCustomVar()` and `deleteCustomVar()` see only the current request. New code uses `setEventProperty()` and `setUserProperty()` |
+| `setPageType()` | Still works. New code uses `setContentGroup()` |
+| `setUserName()`, `setUserEmail()` | Still work: the user properties `user_name` and `user_email`. New code uses `setUserProperty()` |
+| `setCampaign*Key()`, `addOrganicSearchEngine()`, `trafficAttributionMode`, `campaignAttributionWindow` | Do nothing. OWA Server attributes campaigns from the page URL, by the campaign parameters set on the Property |
 
-Everything in the left column is removed. The SDK's [README](https://github.com/Open-Web-Analytics/owa-php-sdk#upgrading-from-1x) lists every change.
+The SDK's [README](https://github.com/Open-Web-Analytics/owa-php-sdk#upgrading-from-1x) lists every change.
