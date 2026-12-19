@@ -53,7 +53,7 @@ The [[tracker|v2-Tracker]] has more settings.
 
 | Client | | Credentials |
 |---|---|---|
-| [[Tracker\|v2-Tracker]] | Tracks page views, custom events, purchases and refunds | none |
+| [[Tracker\|v2-Tracker]] | Tracks page views, custom events, site searches, purchases and refunds | none |
 | [[Profiles\|v2-Profiles]] | Lists and adds Observation Profiles, and gives users access to them | application password |
 | [[Users\|v2-Users]] | Lists, adds and deletes users | application password |
 | [[Reports\|v2-Reports]] | Runs report queries | application password |
@@ -121,17 +121,17 @@ A failed request is also written to PHP's error log, by method and route only, w
 
 SDK 2.0 works with OWA Server 2.0 and later only. For OWA Server 1.14, use SDK 1.2.
 
-| 1.x | In 2.0 |
+| 1.x | 2.0 |
 |---|---|
-| `createSites()`: `listSites()`, `addSite()` | Removed. Use `createProfiles()`: `listProfiles()`, `addProfile()` |
-| API key and auth key | Not sent. Use an [application password](#application-passwords) |
-| `trackAction()`, `trackSyndicationFeed()` | Sent as custom events. New code uses `trackCustomEvent()` |
-| `addTransaction()`, `addTransactionLineItem()`, `trackTransaction()` | Sent as a purchase. New code uses `trackPurchase()` |
-| `setCustomVar()` | Sets an event property, or a user property for the `visitor` scope. New code uses `setEventProperty()` and `setUserProperty()` |
-| `setPageType()` | Sets the content group. New code uses `setContentGroup()` |
-| `setUserName()`, `setUserEmail()` | Set the user properties `user_name` and `user_email` |
-| A delayed transaction's session id | Needs the visitor id too; see [[Purchases sent later\|v2-Tracker#purchases-sent-later]] |
-| `trafficAttributionMode`, `campaignAttributionWindow`, `setCampaign*Key()` | Removed. OWA Server attributes campaigns from the page URL |
-| `getCustomVar()`, `deleteCustomVar()`, `addOrganicSearchEngine()` | Removed |
+| `createSites()`: `listSites()`, `addSite()` | `createProfiles()`: `listProfiles()`, `addProfile()` |
+| API key and auth key | an [application password](#application-passwords) |
+| `trackAction( $name, $group, $label, $value )` | `trackCustomEvent( $name, [ 'eps_group' => $group, 'eps_label' => $label, 'epn_value' => $value ] )` |
+| `trackSyndicationFeed( $format, $id )` | `trackCustomEvent( 'feed_request', [ 'eps_feed_format' => $format, 'eps_feed_subscription_id' => $id ] )` |
+| `setCustomVar( $slot, $name, $value, $scope )` | `setEventProperty( $name, $value )`, or `setUserProperty( $name, $value )` for the `visitor` scope |
+| `setPageType( $type )` | `setContentGroup( $type )` |
+| `setUserName( $name )`, `setUserEmail( $email )` | `setUserProperty( 'user_name', $name )`, `setUserProperty( 'user_email', $email )` |
+| `addTransaction()`'s `$page_url` and `$session_id` arguments | `trackPurchase()` with `visitor_id` and `session_id`; see [[Purchases sent later\|v2-Tracker#purchases-sent-later]] |
+| `trafficAttributionMode`, `campaignAttributionWindow`, `setCampaign*Key()` | none: OWA Server attributes campaigns from the page URL |
+| `getCustomVar()`, `deleteCustomVar()`, `addOrganicSearchEngine()` | none |
 
-The SDK's [README](https://github.com/Open-Web-Analytics/owa-php-sdk#upgrading-from-1x) lists every change.
+Everything in the left column is removed. The SDK's [README](https://github.com/Open-Web-Analytics/owa-php-sdk#upgrading-from-1x) lists every change.

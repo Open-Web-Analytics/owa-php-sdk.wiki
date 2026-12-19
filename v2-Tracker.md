@@ -1,4 +1,4 @@
-The Tracker client sends tracking events from your application to OWA Server. It needs no credentials.
+The Tracker client sends tracking events from your application to OWA Server. It needs no credentials. Its methods have the names and arguments of the [JavaScript tracker's commands](https://github.com/Open-Web-Analytics/Open-Web-Analytics/wiki/Javascript-Tracker).
 
 ## Creating a Tracker client
 
@@ -51,15 +51,32 @@ The page URL is the current request's URL, and the referrer its `Referer` header
 ## Custom events
 
 ```php
-$tracker->trackCustomEvent( 'recipe_print', [ 'recipe' => 'Italian Chicken Soup', 'servings' => 4 ] );
+$tracker->trackCustomEvent( 'recipe_print', [ 'eps_recipe' => 'Italian Chicken Soup', 'epn_servings' => 4 ] );
 ```
 
 | Param | |
 |---|---|
 | `$event_name` | **Required.** Starts with a letter and holds only letters, digits and underscores, at most 40 characters. OWA's own event names, such as `page_view`, `purchase` and `click`, and names starting `owa_` are refused |
-| `$properties` | Event properties for this event only, name => value. Names follow the same rule |
+| `$properties` | Properties for this event only, sent under the names given. A custom property's name carries its prefix: `eps_` for text, `epn_` for a number |
 
 A refused name sends nothing, returns `false`, and puts the reason in `getLastErrors()`. Custom events are reported under **Events**; see [Custom Events](https://github.com/Open-Web-Analytics/Open-Web-Analytics/wiki/Custom-Events) in the OWA Server wiki.
+
+## Site search
+
+On a site-search results page:
+
+```php
+$tracker->trackSiteSearch();
+```
+
+It sends a `view_search_results` event with the search term, read from the first of the page URL's query parameters `q`, `s`, `search`, `query` and `keyword` that has a value. On any other page it sends nothing and returns `false`. To read other parameters:
+
+```php
+$tracker->setSearchQueryParams( [ 'term', 'q' ] );   // tried in this order
+
+// or for one call
+$tracker->trackSiteSearch( [ 'term' ] );
+```
 
 ## Properties
 
@@ -69,7 +86,7 @@ Properties set on the tracker are sent with every event it sends afterwards.
 |---|---|
 | `setEventProperty( $name, $value )` | A custom event property |
 | `setUserProperty( $name, $value )` | A custom user property: OWA Server records it against the visitor |
-| `setUserId( $id )` | Your own id for a signed-in person. Kept in the visitor cookie until `setUserId( '' )`, which a sign-out should call |
+| `setUserId( $id )` | Your own id for a signed-in person. Kept in the visitor cookie until `setUserId()`, which a sign-out should call |
 | `setCurrency( $code )` | The ISO 4217 code of the amounts sent, such as `EUR` |
 | `setConsentState( $state )` | `granted` or `denied`. Other values are ignored |
 
